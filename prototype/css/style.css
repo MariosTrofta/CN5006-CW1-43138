@@ -1,0 +1,366 @@
+/* Βασικές ρυθμίσεις & Responsive UI */
+:root {
+    --primary: #3b2820;
+    --primary-hover: #563b2f;
+    --accent: #b85c0f;
+    --accent-hover: #9a4b0b;
+    --bg: #f7f4ee;
+    --bg-warm: #eee8dc;
+    --text: #2e241f;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    line-height: 1.6;
+    color: var(--text);
+    background-color: var(--bg);
+    background-image: linear-gradient(180deg, var(--bg) 0%, var(--bg-warm) 100%);
+    background-attachment: fixed;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+main {
+    flex: 1;
+}
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible {
+    outline: 3px solid var(--accent);
+    outline-offset: 2px;
+}
+
+/* Βοηθητικές κλάσεις */
+.hidden { display: none !important; }
+.mt-1 { margin-top: 1rem; }
+.mb-2 { margin-bottom: 2rem; }
+.text-center { text-align: center; }
+
+/* Header & Μενού Πλοήγησης */
+header {
+    background-color: var(--primary);
+    color: #ffffff;
+    padding: 1rem 5%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+}
+
+header .logo {
+    font-size: 1.3rem;
+    font-weight: bold;
+    text-decoration: none;
+    color: #ffffff;
+}
+
+.menu-toggle {
+    display: none;
+    align-items: center;
+    justify-content: center;
+    background: transparent;
+    color: #ffffff;
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    border-radius: 5px;
+    padding: 0.35rem 0.65rem;
+    font-size: 1.3rem;
+    line-height: 1;
+    cursor: pointer;
+}
+
+.menu-toggle:hover {
+    background-color: var(--primary-hover);
+}
+
+nav {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+}
+
+nav a {
+    color: #ffffff;
+    text-decoration: none;
+    padding: 0.6rem 1rem;
+    border-radius: 5px;
+    transition: background-color 0.2s;
+}
+
+nav a:hover,
+nav a.nav-active {
+    background-color: var(--primary-hover);
+}
+
+nav a.nav-active {
+    font-weight: 600;
+}
+
+nav a.btn-primary {
+    background-color: var(--accent);
+    font-weight: bold;
+}
+
+nav a.btn-primary:hover {
+    background-color: var(--accent-hover);
+}
+
+/* Κεντρικό Περιεχόμενο */
+.container {
+    width: 90%;
+    max-width: 1100px;
+    margin: 2rem auto;
+}
+
+.hero {
+    background-color: #ffffff;
+    padding: 2rem;
+    border-radius: 10px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+    align-items: center;
+    margin-bottom: 2rem;
+}
+
+.hero h1 {
+    font-size: 2rem;
+    margin-bottom: 1rem;
+    color: var(--primary);
+}
+
+.hero p {
+    margin-bottom: 1rem;
+    color: #555;
+}
+
+.hero img {
+    width: 100%;
+    height: auto;
+    border-radius: 8px;
+    object-fit: cover;
+    max-height: 320px;
+    display: block;
+}
+
+.photo-section {
+    background-color: #ffffff;
+    padding: 1.5rem;
+    border-radius: 10px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+    margin-bottom: 2rem;
+}
+
+.photo-section img {
+    width: 100%;
+    height: 360px;
+    border-radius: 8px;
+    object-fit: cover;
+    display: block;
+}
+
+.hero .photo-credit,
+.photo-credit {
+    margin-top: 0.5rem;
+    margin-bottom: 0;
+    text-align: right;
+    font-size: 0.8rem;
+    color: #777;
+}
+
+/* Κάρτες Πληροφοριών */
+.info-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 1.5rem;
+    margin-bottom: 2rem;
+}
+
+.card {
+    background: #ffffff;
+    padding: 1.5rem;
+    border-radius: 10px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+    overflow-wrap: break-word;
+}
+
+.card h3 {
+    color: var(--primary);
+    margin-bottom: 0.5rem;
+}
+
+/* Χάρτης Leaflet */
+.map-section {
+    background: #ffffff;
+    padding: 1.5rem;
+    border-radius: 10px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+}
+
+.map-section h2 {
+    margin-bottom: 1rem;
+    color: var(--primary);
+}
+
+#library-map {
+    width: 100%;
+    height: 380px;
+    border-radius: 8px;
+}
+
+/* Φόρμες (για login & register) */
+.form-card {
+    background: #ffffff;
+    max-width: 460px;
+    margin: 2.5rem auto;
+    padding: 2rem;
+    border-radius: 10px;
+    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.1);
+}
+
+.form-card h2 {
+    margin-bottom: 1.2rem;
+    color: var(--primary);
+    text-align: center;
+}
+
+.form-group {
+    margin-bottom: 1rem;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 0.4rem;
+    font-weight: 600;
+}
+
+.form-group input,
+.form-group select {
+    width: 100%;
+    padding: 0.65rem;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    font-size: 1rem;
+}
+
+.btn-submit {
+    width: 100%;
+    padding: 0.75rem;
+    background-color: var(--primary);
+    color: #ffffff;
+    border: none;
+    border-radius: 5px;
+    font-size: 1rem;
+    font-weight: bold;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-block;
+    text-align: center;
+}
+
+.btn-submit:hover {
+    background-color: var(--primary-hover);
+}
+
+.btn-inline {
+    width: auto;
+    padding: 0.6rem 1.2rem;
+}
+
+.alert {
+    padding: 0.8rem 1rem;
+    border-radius: 5px;
+    margin-bottom: 1rem;
+    font-size: 0.95rem;
+}
+
+.alert-error {
+    background-color: #fdecea;
+    color: #b71c1c;
+    border: 1px solid #f5c6cb;
+}
+
+.alert-success {
+    background-color: #e8f5e9;
+    color: #1b5e20;
+    border: 1px solid #c3e6cb;
+}
+
+/* Footer */
+footer {
+    text-align: center;
+    padding: 1.5rem;
+    margin-top: 2rem;
+    background-color: var(--primary);
+    color: #ebe3d8;
+    font-size: 0.9rem;
+}
+
+/* Responsive για Tablet & Κινητά */
+@media (max-width: 768px) {
+    .hero {
+        grid-template-columns: 1fr;
+    }
+
+    .photo-section img {
+        height: 240px;
+    }
+
+    header {
+        justify-content: space-between;
+        text-align: left;
+    }
+
+    header .logo {
+        font-size: 1.15rem;
+    }
+
+    .menu-toggle {
+        display: inline-flex;
+    }
+
+    nav {
+        display: none;
+        width: 100%;
+        flex-direction: column;
+        gap: 0.4rem;
+        padding-top: 0.5rem;
+    }
+
+    nav.nav-open {
+        display: flex;
+    }
+
+    nav a {
+        width: 100%;
+        text-align: center;
+        padding: 0.6rem 0.75rem;
+        font-size: 0.95rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .hero,
+    .photo-section,
+    .form-card {
+        padding: 1.2rem;
+    }
+
+    .hero h1 {
+        font-size: 1.5rem;
+    }
+
+    #library-map {
+        height: 280px;
+    }
+}
